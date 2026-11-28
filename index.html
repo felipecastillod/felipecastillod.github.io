@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Felipe Castillo Ducaud · Estrategia de IA y transformación digital">
+<meta property="og:description" content="Inteligencia artificial que llega a la operación, con control. Consultoría, asesoría a directorios y formación ejecutiva.">
+<meta property="og:image" content="https://felipecastillod.github.io/retrato.jpg">
+<meta property="og:url" content="https://felipecastillod.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Felipe Castillo Ducaud</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Estrategia de IA, IA agéntica, infraestructura crítica y transformación digital. Consultoría, asesoría a directorios y formación ejecutiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: sitio de consultora. Una sola familia sans (Inter / Inter Tight) para todo, un toque manuscrito solo en "Sobre mí".
+   Sistema de recuadros: .box (borde fino + barra superior de color), .callout (fondo tintado + barra lateral), .kpi (recuadro marino con cifra).
+   Imágenes abstractas dibujadas en <canvas> a la resolución del dispositivo: siempre nítidas. Paleta única deliberada. */
+:root{
+  color-scheme:light;
+  --navy-950:#050f22;
+  --navy-900:#0a1a35;
+  --navy-800:#0f2647;
+  --navy-700:#1a3a66;
+  --paper:#ffffff;
+  --mist:#f4f6fa;
+  --tint:#eaf1f9;
+  --ink:#0d1b2e;
+  --muted:#56667c;
+  --line:#dde4ed;
+  --blue:#1c5cab;
+  --cyan:#4fb4e6;
+  --lime:#a9cf4a;
+  --on-navy:#e8eef6;
+  --on-navy-muted:#98a9bf;
+  --f-head:"Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand:"Allura", "Snell Roundhand", "Apple Chancery", cursive;
+  --s-h1:clamp(32px,4.4vw,54px);
+  --s-h2:clamp(26px,3vw,38px);
+  --s-h3:19px;
+  --s-body:16px;
+  --s-small:14px;
+  --s-label:11.5px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--s-body);line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+a{color:var(--blue);text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+img,canvas{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;letter-spacing:-.015em;margin:0}
+h2{font-size:var(--s-h2);font-weight:500;line-height:1.15;max-width:24ch;margin-bottom:14px}
+h3{font-size:var(--s-h3);font-weight:600;line-height:1.3}
+p{margin:0}
+.label{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:block}
+.dark .label{color:var(--cyan)}
+.intro{font-size:17px;color:var(--muted);max-width:62ch}
+.dark{background:var(--navy-900);color:var(--on-navy)}
+.dark .intro{color:var(--on-navy-muted)}
+section{padding-block:88px}
+.sec-head{margin-bottom:40px}
+@media (max-width:760px){
+  :root{--s-body:15.5px;--s-h3:18px}
+  section{padding-block:56px}
+  .sec-head{margin-bottom:28px}
+  .intro{font-size:16px}
+}
+
+/* Recuadros (sistema común) */
+.box{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);padding:24px}
+.box.alt{border-top-color:var(--cyan)}
+.box.lime{border-top-color:var(--lime)}
+.callout{background:var(--tint);border-left:3px solid var(--blue);padding:22px 24px}
+.callout .label{margin-bottom:10px}
+.kpi{background:var(--navy-900);color:var(--on-navy);padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
+.kpi .n{font-family:var(--f-head);font-size:34px;font-weight:300;line-height:1;color:var(--paper);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .n small{font-size:.5em;font-weight:400;color:var(--cyan);margin-left:2px}
+.kpi .l{font-size:13.5px;line-height:1.45;color:var(--on-navy-muted)}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:var(--s-small)}
+.ticks li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.ticks li::before{content:"";width:6px;height:6px;margin-top:8px;background:var(--blue)}
+.dark .ticks li::before{background:var(--cyan)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;font:500 15px var(--f-body);border:1px solid transparent;transition:background .2s,border-color .2s;cursor:pointer}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-light{background:var(--paper);color:var(--navy-900)}
+.btn-light:hover{background:var(--tint)}
+.btn-ghost{border-color:rgba(232,238,246,.35);color:var(--on-navy)}
+.btn-ghost:hover{border-color:var(--on-navy)}
+
+/* Navegación */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--navy-950)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:rgba(5,15,34,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--on-navy);min-width:0}
+.mono{flex:none;width:32px;height:32px;border:1px solid rgba(232,238,246,.45);display:grid;place-items:center;font:500 13px var(--f-head);letter-spacing:.06em}
+.brand b{font:500 15px var(--f-head);white-space:nowrap}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--on-navy-muted);font-size:14px}
+.nav ul a:hover{color:var(--paper)}
+.nav .btn{height:38px;padding:0 16px;font-size:14px}
+@media (max-width:980px){.nav ul{display:none}}
+@media (max-width:400px){.brand b{display:none}}
+
+/* Hero */
+.hero{position:relative;background:var(--navy-950);color:var(--on-navy);overflow:hidden}
+.hero > canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:center;padding-block:84px 80px}
+.hero h1{font-size:var(--s-h1);font-weight:400;line-height:1.08;margin-bottom:22px;max-width:18ch}
+.hero h1 span{color:var(--cyan)}
+.hero .sub{font-size:18px;line-height:1.6;color:var(--on-navy-muted);max-width:52ch;margin-bottom:30px}
+.hero .sub strong{color:var(--on-navy);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pcard{background:rgba(10,26,53,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.pcard img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 16%}
+.pcard .cap{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.pcard .cap b{font:500 17px var(--f-head);color:var(--paper)}
+.pcard .cap span{font-size:13px;color:var(--on-navy-muted);line-height:1.45}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:44px 48px}
+  .hero .sub{font-size:16.5px}
+  .pcard{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;max-width:460px;order:-1}
+  .pcard img{aspect-ratio:1;height:96px;width:96px}
+  .pcard .cap{padding:10px 16px}
+  .cta .btn{flex:1 1 auto}
+}
+
+/* Cifras */
+.kpis{background:var(--navy-950);padding-bottom:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;transform:translateY(0)}
+.kpis{padding-block:0 0}
+.kpi-grid .kpi{background:var(--navy-800)}
+@media (max-width:760px){.kpi-grid{grid-template-columns:1fr 1fr}.kpi .n{font-size:28px}.kpi{padding:18px 16px}}
+
+/* Preguntas */
+.qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.qa .callout{margin-top:28px}
+.qlist{border-top:1px solid var(--line)}
+.qlist details{border-bottom:1px solid var(--line)}
+.qlist summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:20px;align-items:start;padding:20px 0;font:500 17px/1.45 var(--f-head);color:var(--ink);letter-spacing:-.005em}
+.qlist summary::-webkit-details-marker{display:none}
+.qlist summary .pm{width:26px;height:26px;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);font-size:16px;transition:transform .25s,background .2s}
+.qlist details[open] summary .pm{transform:rotate(45deg);background:var(--tint)}
+.qlist summary:hover{color:var(--blue)}
+.ans{padding:0 46px 22px 0;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:10px}
+.ans a{font-weight:500;font-size:14.5px}
+@media (max-width:900px){.qa{grid-template-columns:1fr;gap:20px}.ans{padding-right:0}.qa .callout{display:none}}
+
+/* Servicios */
+.services{background:var(--mist)}
+.practice{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;margin-top:24px}
+.practice + .practice{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.p-head{background:var(--navy-900);color:var(--on-navy);display:flex;flex-direction:column;overflow:hidden}
+.p-head canvas{width:100%;height:120px}
+.p-head div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.p-head .label{margin:0;color:var(--cyan)}
+.p-head h3{font-size:21px;font-weight:500;color:var(--paper)}
+.p-head p{font-size:14px;color:var(--on-navy-muted);line-height:1.5}
+.p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc{display:flex;flex-direction:column;gap:10px}
+.svc p{color:var(--muted);font-size:14.5px}
+.svc .ticks{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.outcome{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--paper);border:1px solid var(--line)}
+.outcome > div{padding:22px 24px;border-left:1px solid var(--line)}
+.outcome > div:first-child{border-left:0;background:var(--navy-900);color:var(--on-navy)}
+.outcome > div:first-child p{color:var(--on-navy-muted)}
+.outcome h3{font-size:16px;margin-bottom:6px}
+.outcome p{font-size:14.5px;color:var(--muted)}
+@media (max-width:1000px){.practice{grid-template-columns:1fr}.p-head{display:grid;grid-template-columns:160px minmax(0,1fr)}.p-head canvas{height:100%;min-height:120px}}
+@media (max-width:640px){.p-grid{grid-template-columns:1fr}.p-head{grid-template-columns:1fr}.p-head canvas{height:84px;min-height:0}.outcome{grid-template-columns:1fr}.outcome > div{border-left:0;border-top:1px solid var(--line)}.outcome > div:first-child{border-top:0}}
+
+/* Para quién */
+.who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who{display:flex;flex-direction:column;gap:10px}
+.who .k{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.who p{color:var(--muted);font-size:14.5px}
+.who .ticks{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:900px){.who-grid{grid-template-columns:1fr}}
+
+/* Por qué yo */
+.rare{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:28px}
+.pillars > div{background:var(--navy-800);padding:20px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--cyan)}
+.pillars > div:nth-child(2){border-top-color:#7ea6d8}
+.pillars > div:nth-child(3){border-top-color:var(--lime)}
+.pillars b{font:600 var(--s-label) var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy)}
+.pillars p{font-size:14px;color:var(--on-navy-muted);line-height:1.5}
+.venn{width:100%;max-width:420px;height:auto;justify-self:center}
+.venn text{font-family:var(--f-body)}
+.logos{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:baseline}
+.logos span{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
+.logos p{font:400 17px/1.8 var(--f-head);color:var(--on-navy)}
+.logos p i{font-style:normal;color:var(--on-navy-muted);padding:0 4px}
+@media (max-width:900px){.rare{grid-template-columns:1fr;gap:32px}.pillars{grid-template-columns:1fr}.venn{max-width:340px}.logos{grid-template-columns:minmax(0,1fr);gap:8px}.logos p{font-size:15.5px}}
+.logos p i{display:inline}
+.logos p{overflow-wrap:anywhere}
+
+/* Método */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);padding:22px 26px 24px 22px;display:flex;flex-direction:column;gap:8px}
+.step + .step{border-left:0}
+.step .num{font:500 13px var(--f-head);color:var(--blue);letter-spacing:.08em}
+.step p{color:var(--muted);font-size:14.5px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:var(--paper);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:1}
+.step:last-child{background:var(--navy-900);border-color:var(--navy-900);color:var(--on-navy)}
+.step:last-child .num{color:var(--cyan)}
+.step:last-child p{color:var(--on-navy-muted)}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.step + .step{border-left:1px solid var(--line);border-top:0}.step:last-child{border-color:var(--navy-900)}.step:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-9px;transform:rotate(135deg)}}
+
+/* Pensamiento */
+.insights{background:var(--mist)}
+.ins-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ins{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.ins canvas{width:100%;height:132px}
+.ins .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:16px;flex:1}
+.ins .meta{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.ins h3{font-size:20px;font-weight:500;line-height:1.3}
+.ins .callout p{font:500 16px/1.5 var(--f-head);color:var(--navy-800)}
+.ins dl{margin:0;display:grid;gap:12px}
+.ins dt{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.ins dd{margin:0;color:var(--muted);font-size:14.5px}
+.ins .more{margin-top:auto;font-weight:500;font-size:14.5px}
+.ins .more:hover,.mini a:hover,.ans a:hover{text-decoration:underline;text-underline-offset:4px}
+.ins-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.mini{display:flex;flex-direction:column;gap:10px}
+.mini .k{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.mini h3{font-size:17px}
+.mini p{color:var(--muted);font-size:14px}
+.mini a{margin-top:auto;font-weight:500;font-size:14px}
+.mini.navy{background:var(--navy-900);border-color:var(--navy-900);border-top-color:var(--cyan);color:var(--on-navy)}
+.mini.navy h3{color:var(--paper)}
+.mini.navy p{color:var(--on-navy-muted)}
+.mini.navy .k,.mini.navy a{color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;padding:3px 9px;border:1px solid var(--line);background:var(--mist)}
+@media (max-width:900px){.ins-grid,.ins-side{grid-template-columns:1fr}.ins canvas{height:96px}}
+
+/* Sobre mí */
+.about{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.about .ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%}
+.firma{display:block;width:100%;max-width:300px;height:auto;margin-top:22px;opacity:.9}
+.about .ph small{margin-top:10px}
+.about .ph small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.hand{font:300 clamp(19px,2vw,22px)/1.45 var(--f-head);color:var(--navy-800);margin-bottom:18px;padding-left:16px;border-left:2px solid var(--lime)}
+.about .txt p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.cred{border-top:1px solid var(--line)}
+.cred div{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.cred b{font-weight:500;font-size:14.5px}
+.cred span{font-size:13px;color:var(--muted)}
+details.certs{margin-top:16px;border:1px solid var(--line)}
+details.certs summary{cursor:pointer;padding:13px 16px;font-weight:500;font-size:14px;color:var(--blue);list-style:none;display:flex;justify-content:space-between}
+details.certs summary::-webkit-details-marker{display:none}
+details.certs summary::after{content:"+"}
+details.certs[open] summary::after{content:"–"}
+details.certs .in{padding:0 16px 14px;font-size:13px;color:var(--muted)}
+details.certs .in p{margin:0 0 6px}
+@media (max-width:1000px){.about{grid-template-columns:180px minmax(0,1fr)}.about .cr{grid-column:1 / -1}}
+@media (max-width:640px){.about{grid-template-columns:1fr;gap:24px}.about .ph{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:end}.firma{max-width:240px}}
+
+/* Contacto */
+.contact{position:relative;background:var(--navy-950);color:var(--on-navy);overflow:hidden}
+.contact > canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.contact h2{font-size:clamp(30px,3.8vw,46px);font-weight:400;max-width:16ch}
+.contact h2 span{color:var(--cyan)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 10px}
+.topics button{font:400 14px var(--f-body);color:var(--on-navy);background:rgba(5,15,34,.4);border:1px solid rgba(232,238,246,.28);padding:8px 13px;cursor:pointer;transition:all .2s}
+.topics button:hover{border-color:var(--on-navy)}
+.topics button[aria-pressed="true"]{background:var(--paper);color:var(--navy-900);border-color:var(--paper)}
+.hint{font-size:13px;color:var(--on-navy-muted)}
+.channels{background:rgba(10,26,53,.85);border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--cyan);padding:8px 24px}
+.ch{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.ch:last-child{border-bottom:0}
+.ch small{font-size:var(--s-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
+.ch .v{font:400 18px var(--f-head);color:var(--paper);overflow-wrap:anywhere;user-select:all}
+.ch .acts{display:flex;gap:8px}
+.ch a.go,.ch button{font:500 13px var(--f-body);height:34px;padding:0 13px;display:inline-flex;align-items:center;border:1px solid rgba(232,238,246,.3);color:var(--on-navy);background:transparent;cursor:pointer;white-space:nowrap}
+.ch a.go:hover,.ch button:hover{border-color:var(--paper)}
+.ch a.go.primary{background:var(--paper);color:var(--navy-900);border-color:var(--paper)}
+@media (max-width:900px){.contact .wrap{grid-template-columns:1fr;gap:28px}}
+@media (max-width:520px){.ch{grid-template-columns:1fr auto;gap:6px 12px}.ch small{grid-column:1 / -1}.channels{padding:4px 18px}}
+footer{background:var(--navy-950);color:var(--on-navy-muted);font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:22px}
+footer a{color:var(--on-navy-muted)}
+footer a:hover{color:var(--paper)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="mono">FC</span><b>Felipe Castillo Ducaud</b></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#para-quien">Para quién</a></li>
+      <li><a href="#enfoque">Enfoque</a></li>
+      <li><a href="#pensamiento">Pensamiento</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+    </ul>
+    <a class="btn btn-light" href="#hablemos">Hablemos <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <canvas data-art="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="label" style="color:var(--cyan)">Estrategia de IA · Infraestructura crítica · Transformación digital</span>
+      <h1>Inteligencia artificial que llega a la operación, <span>con control.</span></h1>
+      <p class="sub">Ayudo a directorios, gerencias y universidades a convertir la IA y la tecnología en <strong>resultados de negocio medibles</strong>, con reglas claras sobre qué decide la máquina y qué decide la persona. Mi foco son las industrias donde detenerse cuesta caro: minería, energía, telecomunicaciones e infraestructura crítica.</p>
+      <div class="cta">
+        <a class="btn btn-light" href="#hablemos">Agenda una conversación <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <figure class="pcard" style="margin:0">
+      <img src="retrato.jpg" alt="Felipe Castillo Ducaud" width="784" height="1069">
+      <figcaption class="cap"><b>Felipe Castillo Ducaud</b><span>MSc Inteligencia Artificial · MSc Gestión de TI · MBA Universidad de Chile</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="kpis" aria-label="Trayectoria en cifras">
+  <div class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi"><span class="n">15<small>+</small></span><span class="l">años entre negocio, ingeniería y tecnología en multinacionales</span></div>
+      <div class="kpi"><span class="n">5,5<small>M USD</small></span><span class="l">programa de automatización industrial estructurado y cerrado</span></div>
+      <div class="kpi"><span class="n">70<small>%</small></span><span class="l">de crecimiento de negocio en 12 meses en el Cono Sur</span></div>
+      <div class="kpi"><span class="n">2</span><span class="l">marcos propios publicados sobre IA en sistemas críticos</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="preguntas">
+    <div class="wrap qa">
+      <div>
+        <span class="label">Por dónde empezar</span>
+        <h2>¿Te estás haciendo alguna de estas preguntas?</h2>
+        <p class="intro">Son las conversaciones que más tengo con gerentes, directores y equipos académicos.</p>
+        <div class="callout">
+          <span class="label">En una frase</span>
+          <p>Conecto la estrategia del directorio con la realidad de la operación, para que la tecnología genere valor y no riesgo.</p>
+        </div>
+      </div>
+      <div class="qlist">
+        <details open>
+          <summary>Sabemos que la IA es importante, pero ¿por dónde partimos y cómo justificamos la inversión?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>Partimos por el negocio, no por la herramienta. Hago un diagnóstico de madurez, priorizo casos de uso por valor y factibilidad, y armo el business case que el directorio necesita para decidir.</p><a href="#servicios">Estrategia y hoja de ruta de IA →</a></div>
+        </details>
+        <details>
+          <summary>Tenemos pilotos de IA, pero ninguno llega a producción.<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>Casi siempre el problema no es el modelo, sino los datos, la integración con los procesos y la falta de un dueño en el negocio. Ordeno el portafolio, defino criterios para escalar o cerrar cada piloto y acompaño la llegada a la operación.</p><a href="#enfoque">Cómo trabajo →</a></div>
+        </details>
+        <details>
+          <summary>¿Podemos dejar que un agente de IA tome decisiones sobre la operación? ¿Hasta dónde?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>Es la pregunta central de mi investigación. Que un sistema sea capaz de hacer algo no significa que deba tener autoridad para hacerlo. Diseño qué decisiones se pueden delegar, con qué límites, qué supervisión humana y quién responde.</p><a href="#pensamiento">Ver «Capable But Not Authorized» →</a></div>
+        </details>
+        <details>
+          <summary>¿Cómo integramos IA en planta (OT) sin poner en riesgo la continuidad operacional?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>Vengo de los sistemas de control (DCS/SCADA) y los data centers, así que hablo el idioma de operaciones y el de TI. Diseño arquitecturas de IA industrial que detectan fallas, se degradan de forma segura y se recuperan.</p><a href="#pensamiento">Ver el marco IARF →</a></div>
+        </details>
+        <details>
+          <summary>¿Nuestra infraestructura está preparada para la IA y para no detenerse?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>La IA exige más cómputo, energía y disponibilidad. Evalúo data centers, edge y redes; identifico puntos únicos de falla y diseño la continuidad, el respaldo y la protección para que el negocio siga funcionando incluso cuando la tecnología falla.</p><a href="#servicios">Infraestructura y continuidad →</a></div>
+        </details>
+        <details>
+          <summary>Necesitamos que nuestros líderes entiendan la IA con criterio, no solo que usen herramientas.<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>Diseño y dicto talleres ejecutivos para directorios y gerencias, y programas para equipos técnicos: qué es realmente la IA, cuándo agrega valor, sus riesgos y cómo decidir sobre ella.</p><a href="#servicios">Formación ejecutiva →</a></div>
+        </details>
+        <details>
+          <summary>Somos una universidad y buscamos un docente que conecte la IA con la industria.<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="ans"><p>Hago clases universitarias de inteligencia artificial, machine learning, deep learning e IA generativa, investigo y publico. Puedo dictar cursos, diseñar programas, guiar proyectos aplicados con la industria y colaborar en investigación.</p><a href="#para-quien">Para universidades →</a></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Servicios</span>
+        <h2>En qué te puedo ayudar</h2>
+        <p class="intro">Tres áreas de práctica que se refuerzan entre sí. Cada servicio termina en algo tangible: una decisión, un plan, un sistema funcionando o un equipo preparado.</p>
+      </div>
+
+      <div class="practice">
+        <div class="p-head"><canvas data-art="network" aria-hidden="true"></canvas><div><span class="label">Práctica 1</span><h3>Inteligencia artificial</h3><p>De la estrategia a la operación, con gobernanza desde el primer día.</p></div></div>
+        <div class="p-grid">
+          <article class="box svc"><h3>Estrategia y hoja de ruta de IA</h3><p>Dónde la IA genera valor real en tu negocio y en qué orden abordarlo.</p>
+            <ul class="ticks"><li>Diagnóstico de madurez en IA y datos</li><li>Priorización de casos de uso</li><li>Business case y hoja de ruta a 12–24 meses</li></ul></article>
+          <article class="box svc"><h3>IA agéntica y automatización</h3><p>Agentes y flujos inteligentes que automatizan trabajo real, con límites claros de autoridad.</p>
+            <ul class="ticks"><li>Procesos candidatos a automatizar</li><li>Diseño de agentes, RAG y flujos</li><li>Modelo de delegación y supervisión humana</li></ul></article>
+          <article class="box svc"><h3>IA industrial y convergencia OT/IT</h3><p>IA aplicada a la operación de planta sin comprometer la seguridad.</p>
+            <ul class="ticks"><li>Analítica predictiva y digital twins</li><li>Arquitecturas IIoT, edge y cloud</li><li>Resiliencia de sistemas de IA en planta</li></ul></article>
+          <article class="box svc"><h3>Gobernanza y riesgo de IA</h3><p>Reglas claras para usar IA con responsabilidad y poder rendir cuentas.</p>
+            <ul class="ticks"><li>Marco de gobernanza y políticas de uso</li><li>Mapa de riesgos y controles</li><li>Roles, responsabilidades y supervisión</li></ul></article>
+        </div>
+      </div>
+
+      <div class="practice">
+        <div class="p-head"><canvas data-art="dots" aria-hidden="true"></canvas><div><span class="label">Práctica 2</span><h3>Infraestructura y continuidad</h3><p>La base física y digital que sostiene la operación y la IA.</p></div></div>
+        <div class="p-grid">
+          <article class="box svc alt"><h3>Data center, edge e infraestructura crítica</h3><p>Infraestructura preparada para la carga de la IA y para operar sin interrupciones.</p>
+            <ul class="ticks"><li>Evaluación de data centers y salas técnicas</li><li>Energía, respaldo y climatización de misión crítica</li><li>Soluciones edge para operaciones remotas</li></ul></article>
+          <article class="box svc alt"><h3>Continuidad operacional y ciberseguridad</h3><p>Que el negocio siga funcionando incluso cuando la tecnología falla.</p>
+            <ul class="ticks"><li>Análisis de riesgos y puntos únicos de falla</li><li>Respaldo, recuperación y planes de contingencia</li><li>Monitoreo y ciberseguridad industrial (IEC 62443)</li></ul></article>
+        </div>
+      </div>
+
+      <div class="practice">
+        <div class="p-head"><canvas data-art="rings" aria-hidden="true"></canvas><div><span class="label">Práctica 3</span><h3>Liderazgo y conocimiento</h3><p>Criterio independiente en la mesa y equipos que saben decidir.</p></div></div>
+        <div class="p-grid">
+          <article class="box svc lime"><h3>Asesoría a directorios y gerencias</h3><p>Una voz independiente y técnica cuando se decide sobre tecnología.</p>
+            <ul class="ticks"><li>Advisor en transformación digital e IA</li><li>Evaluación de propuestas y proveedores</li><li>Acompañamiento de decisiones de inversión</li></ul></article>
+          <article class="box svc lime"><h3>Formación ejecutiva y docencia</h3><p>Personas que entienden la IA con criterio y saben decidir sobre ella.</p>
+            <ul class="ticks"><li>Talleres para directorios y gerencias</li><li>Cursos universitarios de IA, ML y GenAI</li><li>Charlas y conferencias</li></ul></article>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div><h3>Lo que obtienes</h3><p>Resultados concretos, no presentaciones.</p></div>
+        <div><h3>Decisiones informadas</h3><p>Business case, riesgos y opciones claras para que el directorio decida con confianza.</p></div>
+        <div><h3>Operación que no se detiene</h3><p>Tecnología e IA integradas con control, continuidad y supervisión humana.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Para quién</span>
+        <h2>Trabajo con tres tipos de organizaciones</h2>
+      </div>
+      <div class="who-grid">
+        <div class="box who"><span class="k">Empresas</span><h3>Gerencias y directorios</h3><p>Compañías industriales y de servicios que quieren pasar de la conversación sobre IA a resultados.</p>
+          <ul class="ticks"><li>Consultoría por proyecto</li><li>Asesoría continua o advisor</li><li>Talleres para la alta dirección</li></ul></div>
+        <div class="box who alt"><span class="k">Consultoras y partners</span><h3>Firmas de tecnología</h3><p>Integradores y consultoras que necesitan un experto senior en IA e infraestructura frente al cliente.</p>
+          <ul class="ticks"><li>Experto asociado en propuestas</li><li>Diseño de soluciones y preventa C-Level</li><li>Desarrollo de práctica de IA</li></ul></div>
+        <div class="box who lime"><span class="k">Academia</span><h3>Universidades e institutos</h3><p>Instituciones que buscan un docente con investigación propia y experiencia real en la industria.</p>
+          <ul class="ticks"><li>Pregrado, postgrado y diplomados</li><li>Diseño de programas en IA</li><li>Investigación y proyectos aplicados</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="perfil">
+    <div class="wrap">
+      <div class="rare">
+        <div>
+          <span class="label">Por qué yo</span>
+          <h2>Un perfil poco frecuente: negocio, operación e investigación en IA</h2>
+          <p class="intro">La mayoría de los proyectos de IA fallan en las uniones: entre la estrategia y la operación, o entre el modelo y la planta. He trabajado en los tres lados.</p>
+          <div class="pillars">
+            <div><b>Negocio</b><p>15 años con clientes C-Level en Schneider Electric, ENGIE, Vertiv y SOAINT, con mercados, cuentas estratégicas y programas multimillonarios.</p></div>
+            <div><b>Operación</b><p>Ingeniero en electrónica formado en control DCS/SCADA, automatización y data centers de misión crítica.</p></div>
+            <div><b>Academia</b><p>Magíster en Inteligencia Artificial, investigador con marcos propios publicados y docente universitario.</p></div>
+          </div>
+        </div>
+        <svg class="venn" viewBox="0 0 520 470" role="img" aria-label="Diagrama: la intersección entre negocio, inteligencia artificial y operación crítica es la IA que funciona en la operación real">
+          <circle cx="190" cy="180" r="140" fill="#4fb4e6" fill-opacity=".10" stroke="#4fb4e6" stroke-opacity=".6"/>
+          <circle cx="330" cy="180" r="140" fill="#1c5cab" fill-opacity=".2" stroke="#7ea6d8" stroke-opacity=".6"/>
+          <circle cx="260" cy="300" r="140" fill="#a9cf4a" fill-opacity=".07" stroke="#a9cf4a" stroke-opacity=".55"/>
+          <text x="125" y="128" fill="#e8eef6" font-size="16" font-weight="500" text-anchor="middle">Negocio</text>
+          <text x="125" y="148" fill="#98a9bf" font-size="12.5" text-anchor="middle">estrategia · C-Level</text>
+          <text x="395" y="128" fill="#e8eef6" font-size="16" font-weight="500" text-anchor="middle">Inteligencia artificial</text>
+          <text x="395" y="148" fill="#98a9bf" font-size="12.5" text-anchor="middle">investigación · docencia</text>
+          <text x="260" y="398" fill="#e8eef6" font-size="16" font-weight="500" text-anchor="middle">Operación crítica</text>
+          <text x="260" y="418" fill="#98a9bf" font-size="12.5" text-anchor="middle">OT · control · infraestructura</text>
+          <circle cx="260" cy="214" r="5" fill="#a9cf4a"/>
+          <text x="260" y="242" fill="#ffffff" font-size="13.5" font-weight="600" text-anchor="middle">IA que funciona</text>
+          <text x="260" y="260" fill="#ffffff" font-size="13.5" font-weight="600" text-anchor="middle">en la operación real</text>
+        </svg>
+      </div>
+      <div class="logos">
+        <span>Experiencia con</span>
+        <p>Schneider Electric<i> · </i>ENGIE<i> · </i>Vertiv<i> · </i>SOAINT<i> · </i>BHP<i> · </i>Codelco<i> · </i>Collahuasi<i> · </i>Enel<i> · </i>Arauco<i> · </i>Colbún</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enfoque">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Enfoque</span>
+        <h2>Cómo trabajo</h2>
+        <p class="intro">Un proceso simple, pensado para que cada etapa deje algo útil aunque el proyecto no continúe.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01 · ENTENDER</span><h3>Diagnóstico</h3><p>Negocio, procesos, datos e infraestructura. Qué problema vale la pena resolver.</p></div>
+        <div class="step"><span class="num">02 · DISEÑAR</span><h3>Plan y arquitectura</h3><p>Casos de uso priorizados, arquitectura, business case y reglas de gobernanza.</p></div>
+        <div class="step"><span class="num">03 · IMPLEMENTAR</span><h3>Puesta en marcha</h3><p>Acompañamiento con tus equipos y proveedores, midiendo resultados.</p></div>
+        <div class="step"><span class="num">04 · ESCALAR</span><h3>Capacidad propia</h3><p>Supervisión, continuidad y mejora para que la IA crezca de forma segura.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="insights" id="pensamiento">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Pensamiento propio</span>
+        <h2>Ideas propias sobre cómo la IA debe operar en sistemas críticos</h2>
+        <p class="intro">Mi investigación nace de preguntas que vi en terreno. No repito tendencias: propongo marcos que las organizaciones pueden usar para decidir.</p>
+      </div>
+      <div class="ins-grid">
+        <article class="ins">
+          <canvas data-art="flow" aria-hidden="true"></canvas>
+          <div class="body">
+            <span class="meta">Teoría · SSRN · 2026</span>
+            <h3>Capable But Not Authorized: autoridad operacional delegable en sistemas ciberfísicos industriales</h3>
+            <div class="callout"><span class="label">Idea clave</span><p>La autoridad para operar debe seguir a la certificabilidad del sistema, no a su capacidad.</p></div>
+            <dl>
+              <div><dt>La pregunta</dt><dd>¿Cuándo es legítimo delegar autoridad sobre un proceso físico irreversible a un agente de IA?</dd></div>
+              <div><dt>La idea central</dt><dd>Antes, a más capacidad, más autoridad, porque los sistemas se podían especificar y verificar antes de operar. La IA agéntica rompe ese vínculo: aumenta la capacidad con mecanismos abiertos y probabilísticos, difíciles de certificar. Propongo la teoría de Autoridad Operacional Delegable (DOA), con seis proposiciones.</dd></div>
+              <div><dt>Por qué te importa</dt><dd>Un criterio para decidir qué puede hacer un agente de IA en tu operación, con qué supervisión humana y quién rinde cuentas.</dd></div>
+            </dl>
+            <a class="more" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7432579" target="_blank" rel="noopener">Leer en SSRN →</a>
+          </div>
+        </article>
+        <article class="ins">
+          <canvas data-art="dotswave" aria-hidden="true"></canvas>
+          <div class="body">
+            <span class="meta">Marco · SSRN · 2026</span>
+            <h3>Industrial AI Resilience Framework (IARF): arquitectura para operaciones críticas con IA</h3>
+            <div class="callout"><span class="label">Idea clave</span><p>Una IA industrial no solo debe acertar: debe saber fallar de forma segura.</p></div>
+            <dl>
+              <div><dt>La pregunta</dt><dd>¿Cómo detectar, contener, degradar de forma segura y recuperar un sistema de IA en planta cuando una falla, datos degradados o un ataque pueden llegar al mundo físico?</dd></div>
+              <div><dt>La idea central</dt><dd>Hoy la detección de anomalías, la ciberseguridad OT, MLOps y la seguridad funcional se tratan por separado. IARF las integra en una arquitectura de cinco capas y dos capacidades transversales, con un mecanismo causal y diez proposiciones verificables.</dd></div>
+              <div><dt>Por qué te importa</dt><dd>Un plano para llevar IA a minería, energía o utilities sin poner en juego la continuidad operacional.</dd></div>
+            </dl>
+            <a class="more" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7066398" target="_blank" rel="noopener">Leer en SSRN →</a>
+          </div>
+        </article>
+      </div>
+      <div class="ins-side">
+        <div class="box mini">
+          <span class="k">Líneas de investigación</span>
+          <h3>Industrial AI Review</h3>
+          <p>Iniciativa independiente con notas y marcos propios:</p>
+          <div class="chips"><span>Authority Allocation Theory</span><span>Human-Agent Equilibrium</span><span>Organizational Cognitive Infrastructure</span><span>Industrial AI Maturity Model</span></div>
+          <a href="https://github.com/felipecastillod/industrial-ai-review" target="_blank" rel="noopener">Ver en GitHub →</a>
+        </div>
+        <div class="box mini navy">
+          <span class="k">Ebook</span>
+          <h3>Domina la Inteligencia Artificial desde Cero</h3>
+          <p>Fundamentos estratégicos de IA para profesionales y líderes: cómo funciona, cuándo agrega valor, sus límites y riesgos.</p>
+          <a href="https://fcducaud.hotmart.host/domina-la-inteligencia-artificial-desde-cero-288e46b4-6e29-488f-bb01-b8771886281f" target="_blank" rel="noopener">Ver el ebook →</a>
+        </div>
+        <div class="box mini alt">
+          <span class="k">En los medios</span>
+          <h3>Referente en resiliencia de IA industrial</h3>
+          <p>Reseñado por <i>CIO Business World</i> por su trabajo en la convergencia OT/IT.</p>
+          <a href="https://orcid.org/0009-0001-2612-3848" target="_blank" rel="noopener">Perfil ORCID →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">Sobre mí</span></div>
+      <div class="about">
+        <div class="ph">
+          <img src="foto.jpg" alt="Retrato de Felipe Castillo Ducaud" width="738" height="704" loading="lazy">
+          <small>Santiago, Chile</small>
+        </div>
+        <div class="txt">
+          <p class="hand">La tecnología, bien conectada con las personas y la estrategia, es un motor real de desarrollo.</p>
+          <p>Mi carrera es una evolución deliberada: de la infraestructura industrial y los sistemas de control críticos al cloud, los datos y la inteligencia artificial aplicada.</p>
+          <p>He liderado la expansión regional de Vertiv en el Cono Sur, la digitalización industrial de ENGIE y cuentas estratégicas en Schneider Electric. Hoy asesoro a ejecutivos C-Level en modernización con IA y datos, hago clases en la universidad e investigo sobre IA en sistemas críticos.</p>
+          <img class="firma" src="firma.png" alt="Firma de Felipe Castillo" width="2000" height="420" loading="lazy">
+        </div>
+        <div class="cr">
+          <div class="cred">
+            <div><b>MBA</b><span>Universidad de Chile, FEN</span></div>
+            <div><b>Magíster en Inteligencia Artificial</b><span>Universidad Adolfo Ibáñez</span></div>
+            <div><b>Magíster en Gestión de TI y Telecomunicaciones</b><span>Universidad Andrés Bello</span></div>
+            <div><b>Diploma en Gestión de Empresas</b><span>Universidad de Chile, FCFM</span></div>
+            <div><b>AI: Strategy &amp; Business Applications</b><span>UC Berkeley, Haas School of Business</span></div>
+            <div><b>Business Analytics</b><span>University of Cambridge, Judge Business School</span></div>
+            <div><b>Ingeniero en Electrónica</b><span>Universidad Tecnológica de Chile INACAP</span></div>
+          </div>
+          <details class="certs">
+            <summary>Ver más de 25 certificaciones</summary>
+            <div class="in">
+              <p>Especialización Blockchain · Universidad de Chile</p>
+              <p>Artificial Intelligence Professional (CAIPC) · CertiProf</p>
+              <p>AI Foundation Professional (AIFPC) · CertiProf</p>
+              <p>Claude Academy: AI capabilities and limitations · Anthropic</p>
+              <p>Claude Academy: Claude Code 101 · Anthropic</p>
+              <p>AI Agents &amp; AI Automation · Udemy</p>
+              <p>AI Agents &amp; Workflows · Udemy</p>
+              <p>Intro to AI Agents and Agentic AI · Udemy</p>
+              <p>DevOps Essentials Professional (DEPC) · CertiProf</p>
+              <p>ISO/IEC 20000 Foundation · CertiProf</p>
+              <p>ITIL® 4 Foundations</p>
+              <p>Scrum Master Professional (SMPC) · CertiProf</p>
+              <p>ExO Foundations · OpenExO</p>
+              <p>Data Center Professional Academy · Vertiv</p>
+              <p>Google Cloud Digital Leader</p>
+              <p>Google Cloud Fundamentals: Core Infrastructure</p>
+              <p>Google Cloud, Workspace, Gemini, SecOps, Maps y ChromeOS · Sales Credentials</p>
+              <p>Introducción a TI y a la nube · AWS</p>
+              <p>The Zero-Carbon Transition Strategy · ENGIE</p>
+              <p>Storytelling para el liderazgo · LinkedIn</p>
+              <p>Creating a Culture of Change · LinkedIn</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="hablemos">
+  <canvas data-art="network-dim" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="label" style="color:var(--cyan)">Contacto</span>
+      <h2>¿Tienes un desafío de IA, tecnología o transformación? <span>Hablemos.</span></h2>
+      <p class="intro" style="color:var(--on-navy-muted)">Una primera conversación de 30 minutos, sin costo, para entender tu situación y ver si puedo ayudarte.</p>
+      <div class="topics" role="group" aria-label="Elige un tema">
+        <button type="button" aria-pressed="true" data-t="Estrategia de IA">Estrategia de IA</button>
+        <button type="button" aria-pressed="false" data-t="IA agéntica y automatización">IA agéntica</button>
+        <button type="button" aria-pressed="false" data-t="IA industrial OT/IT">IA industrial</button>
+        <button type="button" aria-pressed="false" data-t="Infraestructura y continuidad">Infraestructura</button>
+        <button type="button" aria-pressed="false" data-t="Gobernanza de IA">Gobernanza</button>
+        <button type="button" aria-pressed="false" data-t="Formación ejecutiva">Formación</button>
+        <button type="button" aria-pressed="false" data-t="Docencia universitaria">Docencia</button>
+      </div>
+      <p class="hint">Elige un tema y el correo o WhatsApp se abre con el mensaje listo.</p>
+    </div>
+    <div class="channels">
+      <div class="ch"><small>Correo</small><span class="v">fcducaud@gmail.com</span><span class="acts"><a class="go primary" id="go-mail" href="mailto:fcducaud@gmail.com">Escribir</a><button type="button" data-copy="fcducaud@gmail.com">Copiar</button></span></div>
+      <div class="ch"><small>Celular</small><span class="v">+56 9 5656 0633</span><span class="acts"><a class="go primary" id="go-wa" href="https://wa.me/56956560633" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy="+56956560633">Copiar</button></span></div>
+      <div class="ch"><small>LinkedIn</small><span class="v">in/felipe-castillo-ducaud</span><span class="acts"><a class="go" href="https://www.linkedin.com/in/felipe-castillo-ducaud/" target="_blank" rel="noopener">Conectar</a></span></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Felipe Castillo Ducaud · Santiago, Chile</span>
+    <nav aria-label="Perfiles"><a href="https://www.linkedin.com/in/felipe-castillo-ducaud/" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0009-0001-2612-3848" target="_blank" rel="noopener">ORCID</a><a href="https://github.com/felipecastillod" target="_blank" rel="noopener">GitHub</a><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7066398" target="_blank" rel="noopener">SSRN</a></nav>
+  </div>
+</footer>
+
+<script>
+/* Arte abstracto generativo: se dibuja a la resolución real de la pantalla (nítido en retina/4K). */
+(function(){
+  function rng(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function grad(ctx, w){ var g = ctx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(40,110,210,'); return g; }
+  function col(t, a){ // azul -> cian -> lima
+    var c1=[38,104,206], c2=[79,180,230], c3=[169,207,74], r,g,b;
+    if(t<.6){ var k=t/.6; r=c1[0]+(c2[0]-c1[0])*k; g=c1[1]+(c2[1]-c1[1])*k; b=c1[2]+(c2[2]-c1[2])*k; }
+    else { var k2=(t-.6)/.4; r=c2[0]+(c3[0]-c2[0])*k2; g=c2[1]+(c3[1]-c2[1])*k2; b=c2[2]+(c3[2]-c2[2])*k2; }
+    return 'rgba('+(r|0)+','+(g|0)+','+(b|0)+','+a+')';
+  }
+  function bg(ctx,w,h){
+    var g = ctx.createRadialGradient(w*.75,h*.2,0,w*.6,h*.5,Math.max(w,h));
+    g.addColorStop(0,'#10284d'); g.addColorStop(1,'#050f22');
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+  }
+  var art = {
+    waves: function(ctx,w,h){
+      bg(ctx,w,h);
+      var n = 70;
+      for(var i=0;i<n;i++){
+        var t=i/n; ctx.beginPath();
+        for(var x=0;x<=w;x+=4){
+          var u=x/w;
+          var y = h*(.62 - .28*u) + Math.sin(u*3.2 + t*2.4)*h*.12*(1-u*.4) + (t-.5)*h*.22*(1-u);
+          if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle = col(.15+t*.85, .10 + .22*Math.sin(t*Math.PI));
+        ctx.lineWidth = 1; ctx.stroke();
+      }
+      var v = ctx.createLinearGradient(0,0,w,0); v.addColorStop(0,'rgba(5,15,34,.92)'); v.addColorStop(.55,'rgba(5,15,34,.55)'); v.addColorStop(1,'rgba(5,15,34,.15)');
+      ctx.fillStyle=v; ctx.fillRect(0,0,w,h);
+    },
+    network: function(ctx,w,h,dim){
+      bg(ctx,w,h); var r=rng(7), pts=[], n=Math.round(w*h/2600);
+      n=Math.min(Math.max(n,26),140);
+      for(var i=0;i<n;i++){ var x=r()*w, y=h*.5 + (r()-.5)*h*.9*(.5+.5*Math.sin(x/w*3)); pts.push([x,y,r()]); }
+      var maxd = Math.min(w,h)*.42 + 30;
+      for(var a=0;a<n;a++) for(var b=a+1;b<n;b++){
+        var dx=pts[a][0]-pts[b][0], dy=pts[a][1]-pts[b][1], d=Math.sqrt(dx*dx+dy*dy);
+        if(d<maxd*.55){ ctx.strokeStyle=col(pts[a][0]/w, (dim?.10:.22)*(1-d/(maxd*.55))); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(pts[a][0],pts[a][1]); ctx.lineTo(pts[b][0],pts[b][1]); ctx.stroke(); }
+      }
+      pts.forEach(function(p){ ctx.fillStyle=col(p[0]/w, dim?.45:.9); ctx.beginPath(); ctx.arc(p[0],p[1],1.2+p[2]*1.8,0,7); ctx.fill(); });
+      if(dim){ var v=ctx.createLinearGradient(0,0,w,0); v.addColorStop(0,'rgba(5,15,34,.95)'); v.addColorStop(.6,'rgba(5,15,34,.6)'); v.addColorStop(1,'rgba(5,15,34,.2)'); ctx.fillStyle=v; ctx.fillRect(0,0,w,h); }
+    },
+    dots: function(ctx,w,h){
+      bg(ctx,w,h); var gap=9;
+      for(var y=0;y<h+gap;y+=gap){ for(var x=0;x<w+gap;x+=gap){
+        var u=x/w, v=y/h, z=Math.sin(u*5+v*2)*.5+.5;
+        var yy = y + Math.sin(u*4 + v*3)*h*.12;
+        var a = (.15 + .7*z) * (1 - Math.abs(v-.55));
+        if(a<.04) continue;
+        ctx.fillStyle=col(u, a); ctx.beginPath(); ctx.arc(x,yy,.6+z*1.1,0,7); ctx.fill();
+      }}
+    },
+    dotswave: function(ctx,w,h){
+      bg(ctx,w,h); var rows=26, cols=Math.round(w/8);
+      for(var j=0;j<rows;j++){ for(var i=0;i<cols;i++){
+        var u=i/cols, t=j/rows;
+        var x=u*w, y=h*(.3+t*.55) + Math.sin(u*6 + t*2)*h*.14*(1-t*.5);
+        var a=.12+.6*t*(.5+.5*Math.sin(u*3));
+        ctx.fillStyle=col(u*.9+.05, a); ctx.beginPath(); ctx.arc(x,y,.5+t*1.3,0,7); ctx.fill();
+      }}
+    },
+    rings: function(ctx,w,h){
+      bg(ctx,w,h); var cx=w*.62, cy=h*.55;
+      for(var i=0;i<46;i++){
+        var t=i/46; ctx.beginPath();
+        ctx.ellipse(cx + Math.cos(t*6.28)*w*.05, cy + Math.sin(t*6.28)*h*.06, w*.32, h*.36, t*1.4, 0, 7);
+        ctx.strokeStyle=col(t, .08+.18*t); ctx.lineWidth=1; ctx.stroke();
+      }
+      ctx.strokeStyle='rgba(232,238,246,.12)'; ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+      ctx.fillStyle='#a9cf4a'; ctx.beginPath(); ctx.arc(cx+w*.32*.7, cy-h*.36*.7, 2.5, 0, 7); ctx.fill();
+    },
+    flow: function(ctx,w,h){
+      bg(ctx,w,h); var r=rng(11), fx=w*.92, fy=h*.5;
+      for(var i=0;i<60;i++){
+        var t=i/60, sy=h*(t*1.4-.2);
+        ctx.beginPath(); ctx.moveTo(0,sy);
+        ctx.bezierCurveTo(w*.35, sy, w*.55, fy+(sy-fy)*.25, fx, fy);
+        ctx.strokeStyle=col(.2+.8*r(), .08+.2*r()); ctx.lineWidth=1; ctx.stroke();
+      }
+      for(var k=0;k<70;k++){ var u=r(); var x=u*w*.9, y=fy+(r()-.5)*h*(1-u)*1.1; ctx.fillStyle=col(u, .5*r()+.2); ctx.fillRect(x,y,2,2); }
+      var g=ctx.createRadialGradient(fx,fy,0,fx,fy,w*.12); g.addColorStop(0,'rgba(120,200,240,.55)'); g.addColorStop(1,'rgba(120,200,240,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    }
+  };
+  function draw(c){
+    var type=c.dataset.art, dim=false;
+    if(type==='network-dim'){ type='network'; dim=true; }
+    var rect=c.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,3);
+    var w=Math.max(1,Math.round(rect.width)), h=Math.max(1,Math.round(rect.height));
+    if(c._w===w && c._h===h && c._d===dpr) return;
+    c._w=w; c._h=h; c._d=dpr;
+    c.width=w*dpr; c.height=h*dpr;
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    (art[type]||art.waves)(ctx,w,h,dim);
+  }
+  var cs=[].slice.call(document.querySelectorAll('canvas[data-art]'));
+  function all(){ cs.forEach(draw); }
+  all();
+  if('ResizeObserver' in window){ var ro=new ResizeObserver(function(){ all(); }); cs.forEach(function(c){ ro.observe(c); }); }
+  else window.addEventListener('resize', all);
+})();
+
+(function(){
+  var topic='Estrategia de IA';
+  var mail=document.getElementById('go-mail'), wa=document.getElementById('go-wa');
+  function update(){
+    var body='Hola Felipe,\n\nMe interesa conversar sobre ' + topic + '.\n\nMi organización: \nEl desafío: \n\nSaludos,';
+    mail.href='mailto:fcducaud@gmail.com?subject='+encodeURIComponent('Conversación: '+topic)+'&body='+encodeURIComponent(body);
+    wa.href='https://wa.me/56956560633?text='+encodeURIComponent('Hola Felipe, vi tu sitio y me interesa conversar sobre '+topic+'.');
+  }
+  document.querySelectorAll('.topics button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.topics button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true'); topic=b.dataset.t; update();
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.dataset.copy;
+      function done(m){ b.textContent=m; setTimeout(function(){ b.textContent='Copiar'; },1800); }
+      try{ navigator.clipboard.writeText(t).then(function(){ done('Copiado'); },function(){ done('Selecciona el texto'); }); }
+      catch(e){ done('Selecciona el texto'); }
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
