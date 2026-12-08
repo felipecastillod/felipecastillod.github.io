@@ -24,6 +24,7 @@
    LAYOUT laptop: copy left, field right, stepper beneath; phone: title, field, controls */
 :root{color-scheme:light;--n950:#040d1e;--n900:#081831;--n850:#0b1f3d;--n800:#0f2647;--panel:#0a1c38;--edge:rgba(160,200,240,.13);--edge2:rgba(160,200,240,.22);--paper:#fff;--mist:#f3f6fa;--tint:#e9f1f9;--ink:#0d1b2e;--muted:#56667c;--line:#dde4ed;--blue:#1c5cab;--cyan:#4fb4e6;--sky:#9fd4f5;--lime:#a9cf4a;--soft:#b7c7db;--fh:"Inter Tight","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
@@ -433,6 +434,78 @@ footer a{margin:0 18px 0 0}
 .hero h1{font-size:34px}
 .core{width:124px;height:124px;font-size:13px}
 }
+.sh,.ms,.mverd{display:none}
+@media (max-width:600px){
+body{font-size:15px}
+.brand small{display:none}
+.brand b{font-size:15px;white-space:nowrap}
+.nav .wrap{gap:12px}
+.nav .btn{padding:0 14px;min-height:38px;font-size:13.5px}
+.band{padding-top:48px;padding-bottom:48px}
+.h2{font-size:26px;line-height:1.12}
+.lead{font-size:15px;margin-top:12px}
+.kick{margin-bottom:12px;font-size:13px}
+.hero .wrap{padding-top:16px;padding-bottom:28px}
+.hero .fig{height:min(78vw,320px)}
+.who{margin-bottom:12px;font-size:13px}
+.hero h1{font-size:30px}
+.hero .sub{font-size:15.5px;margin-top:12px}
+.cta{margin-top:20px;gap:10px}
+.cta .btn{width:100%}
+.hint{display:none}
+.stepper{display:none}
+.step-n{margin-bottom:6px;font-size:13px}
+.tour h2{font-size:23px}
+.tour .txt{font-size:14.5px;line-height:1.55;margin-top:10px}
+.ask{font-size:13.5px;padding:10px 12px;margin-top:12px}
+.hero[data-mode=tour] .wrap{padding-bottom:88px}
+.hero[data-mode=tour].inview .tnav{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(4,13,30,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--edge);display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+.hero[data-mode=tour] .tnav .btn{padding:0;min-height:46px}
+.mh{display:none}.ms{display:inline}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px}
+.tab{padding:10px 8px;text-align:center;border-radius:10px}
+.tab small,.tab b,.tab span{display:none}
+.tab .sh{display:block;font-style:normal;font:500 13.5px/1.25 var(--fb);color:#fff}
+.pane{margin-top:12px}
+.agent{min-height:0}
+.agent>div{padding:14px}
+.msg{font-size:14px;padding:10px 12px}
+.trace h4{font-size:14px}
+.trace p,.docs li,.calls li{font-size:13px}
+.gov>div,.doa>div{padding:16px}
+.gov .r{display:none}
+.gov.fin .r{display:block}
+.qdim{margin-top:16px}
+.qt{font-size:20px;min-height:0}
+.opts{margin-top:14px;gap:8px}
+.opt{min-height:50px;font-size:15px;padding:12px 14px}
+.disc{margin-top:16px}
+.pre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chip{flex:none}
+.ctl .grp{margin-top:16px}
+.thesis{display:none}
+.mverd{display:block;margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(79,180,230,.5);background:rgba(79,180,230,.08);font-size:14px;color:#dbe6f2}
+.mverd b{display:block;font:500 17px/1.25 var(--fh);color:#fff}
+.mverd.n{border-color:rgba(224,112,122,.55);background:rgba(224,112,122,.08)}
+.mverd.n b{color:#ffb3ba}
+.verdict{margin-top:14px;padding:12px 14px}
+.verdict b{font-size:18px}
+.persp{margin-top:28px}
+.persp h3{font-size:18px}
+.persp p,.paper p,.bcols p,.bio{font-size:14.5px}
+.papers{margin-top:28px}
+.paper h3{font-size:19px}
+.key{font-size:15.5px}
+.bcols h3{font-size:18px}
+.biz .kpis{margin-top:28px}
+.kpis div{padding:16px}
+.kpis span{font-size:13px}
+.bg{margin-top:28px}
+.quote{font-size:17px}
+.con h2{font-size:28px}
+.rep h3{font-size:22px}
+.rtop .big{font-size:44px}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
@@ -475,9 +548,9 @@ html{scroll-behavior:auto}
         <p class="txt" id="tX"></p>
         <div class="ask"><b>La pregunta para el directorio</b><span id="tQ"></span></div>
         <div class="tnav">
-          <button class="btn gho sm" type="button" id="prev">← Anterior</button>
+          <button class="btn gho sm" type="button" id="prev" aria-label="Anterior">←<span class="mh"> Anterior</span></button>
           <button class="btn pri sm" type="button" id="next">Siguiente →</button>
-          <button class="btn gho sm" type="button" id="close">Volver al inicio</button>
+          <button class="btn gho sm" type="button" id="close" aria-label="Volver al inicio"><span class="mh">Volver al inicio</span><span class="ms">✕</span></button>
         </div>
       </div>
     </div>
@@ -499,9 +572,9 @@ html{scroll-behavior:auto}
       <p class="lead">Cada uno resume una forma en que trabajo: cómo opera un agente, cómo se gobierna la IA y hasta dónde puede decidir una máquina. Funcionan con datos simulados y flujos controlados.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Laboratorios">
-      <button class="tab" role="tab" id="t-agente" aria-controls="agente" aria-selected="true"><small>Agentes · RAG · humano en el ciclo</small><b>Un agente de IA, funcionando</b><span>Elige un problema y observa cómo razona, consulta, propone y pide aprobación.</span></button>
-      <button class="tab" role="tab" id="t-gobierno" aria-controls="gobierno" aria-selected="false" tabindex="-1"><small>ISO/IEC 42001 · madurez</small><b>¿Qué tan preparada está tu organización?</b><span>Ocho preguntas, un perfil de madurez y tus brechas prioritarias.</span></button>
-      <button class="tab" role="tab" id="t-autoridad" aria-controls="autoridad" aria-selected="false" tabindex="-1"><small>Investigación propia · DOA</small><b>¿Hasta dónde puede decidir la IA?</b><span>Mueve la autonomía y mira cuándo un sistema es capaz, pero no está autorizado.</span></button>
+      <button class="tab" role="tab" id="t-agente" aria-controls="agente" aria-selected="true"><small>Agentes · RAG · humano en el ciclo</small><em class="sh">Agente de IA</em><b>Un agente de IA, funcionando</b><span>Elige un problema y observa cómo razona, consulta, propone y pide aprobación.</span></button>
+      <button class="tab" role="tab" id="t-gobierno" aria-controls="gobierno" aria-selected="false" tabindex="-1"><small>ISO/IEC 42001 · madurez</small><em class="sh">Gobierno ISO</em><b>¿Qué tan preparada está tu organización?</b><span>Ocho preguntas, un perfil de madurez y tus brechas prioritarias.</span></button>
+      <button class="tab" role="tab" id="t-autoridad" aria-controls="autoridad" aria-selected="false" tabindex="-1"><small>Investigación propia · DOA</small><em class="sh">Autoridad DOA</em><b>¿Hasta dónde puede decidir la IA?</b><span>Mueve la autonomía y mira cuándo un sistema es capaz, pero no está autorizado.</span></button>
     </div>
 
     <!-- AGENT -->
@@ -578,6 +651,7 @@ html{scroll-behavior:auto}
             </div>
             <div class="grp"><div class="lbl" id="lIrr">¿Qué tan reversible es el proceso?</div><div class="seg" id="dIrr" role="group" aria-labelledby="lIrr"></div></div>
             <div class="grp"><div class="lbl" id="lCer">¿Qué tan certificable es el sistema?</div><div class="seg" id="dCer" role="group" aria-labelledby="lCer"></div></div>
+            <div class="mverd" id="dMv" aria-live="polite"></div>
             <p class="thesis">La autoridad para operar debe seguir a la certificabilidad del sistema, no a su capacidad. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7432579" target="_blank" rel="noopener">Leer el paper →</a></p>
           </div>
           <div class="pic">
@@ -849,7 +923,7 @@ function frame(now){
 }
 function drawStatic(){ctx.clearRect(0,0,W,H);decor(0,1);ctx.globalCompositeOperation='lighter';P.forEach((p,i)=>{const r=tgt(p,i,0);p.x=r[0];p.y=r[1];ctx.fillStyle=FS[r[2]][Math.round(alpha(p)*10)];ctx.fillRect(p.x,p.y,p.sz,p.sz)});ctx.globalCompositeOperation='source-over';labels(1)}
 const start=()=>{if(!raf&&!RM)raf=requestAnimationFrame(frame)};
-const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)start()},{threshold:.02});io.observe(hero);
+const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;hero.classList.toggle('inview',vis);if(vis)start()},{threshold:.02});io.observe(hero);
 const ro=new ResizeObserver(()=>size());ro.observe(figw);
 $('#steps').innerHTML=STAGES.map((s,k)=>`<li><button type="button" data-s="${k+1}">${k+1} · ${s.n}</button></li>`).join('');
 function setStage(n){
@@ -857,6 +931,7 @@ function setStage(n){
   $$('#steps button').forEach(b=>{const k=+b.dataset.s;b.toggleAttribute('aria-current',false);if(k===n)b.setAttribute('aria-current','step');b.classList.toggle('done',k<n)});
   if(n){const s=STAGES[n-1];$('#tN').textContent=`Paso ${n} de 6`;$('#tT').textContent=s.t;$('#tX').textContent=s.x;$('#tQ').textContent=s.q;$('#prev').disabled=n===1;$('#next').textContent=n===6?'Ver el agente funcionando →':'Siguiente →'}
   if(RM)drawStatic();else start();
+  if(n&&innerWidth<=600&&scrollY>4)window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
 }
 $('#go').addEventListener('click',()=>setStage(1));$('#core').addEventListener('click',()=>setStage(1));
 $('#prev').addEventListener('click',()=>setStage(Math.max(1,stage-1)));
@@ -936,12 +1011,13 @@ const SC=[
 ];$('#scs').innerHTML=SC.map(s=>`<button class="sc" type="button" data-id="${s.id}" aria-pressed="false"><b>${s.name}</b><span>${s.d}</span></button>`).join('');
 let runId=0,steps=0,srcs=0;
 const chat=$('#chat');
+const mob=el=>{if(innerWidth<=600)el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};
 const met=()=>{$('#mSteps').textContent=steps;$('#mSrc').textContent=srcs};
 const lite=t=>{const li=$(`#tools [data-t="${t}"]`);if(li)li.classList.add('on')};
 const memAdd=(s,lt)=>{const m=$('#mem'),n=m.querySelector('.none');if(n)n.remove();const li=document.createElement('li');li.textContent=(lt?'Largo plazo · ':'')+s;if(lt)li.className='lt';m.appendChild(li)};
-function msg(cls,html,text){const d=document.createElement('div');d.className='msg '+cls;if(text!=null)d.textContent=text;else d.innerHTML=html;chat.appendChild(d);return d}
+function msg(cls,html,text){const d=document.createElement('div');d.className='msg '+cls;if(text!=null)d.textContent=text;else d.innerHTML=html;chat.appendChild(d);if(cls==='a')mob(d);return d}
 function trace(){const ol=document.createElement('ol');ol.className='trace';chat.appendChild(ol);return ol}
-async function step(ol,id,title,body,cls=''){if(id!==runId)throw 0;const li=document.createElement('li');li.className='run '+cls;li.innerHTML=`<h4>${title}</h4>${body||''}`;ol.appendChild(li);await sleep(720);if(id!==runId)throw 0;li.classList.remove('run');li.classList.add('ok');steps++;met();return li}
+async function step(ol,id,title,body,cls=''){if(id!==runId)throw 0;const li=document.createElement('li');li.className='run '+cls;li.innerHTML=`<h4>${title}</h4>${body||''}`;ol.appendChild(li);mob(li);await sleep(720);if(id!==runId)throw 0;li.classList.remove('run');li.classList.add('ok');steps++;met();return li}
 function reset(){runId++;steps=0;srcs=0;chat.innerHTML='';$('#mem').innerHTML='<li class="none">Vacía. Se llena con el contexto de la conversación.</li>';$$('#tools li').forEach(l=>l.classList.remove('on'));$('#mConf').textContent='–';$('#mHuman').textContent='–';met()}
 async function run(s,q,sid){
   reset();const id=runId;$$('#scs .sc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sid));
@@ -961,7 +1037,7 @@ async function run(s,q,sid){
     $('#mConf').textContent=s.conf;await step(ol,id,'Razonar y evaluar el riesgo',`<p>${s.reason} Confianza: ${s.conf}.</p>`);
     await step(ol,id,'Proponer una acción',`<p>${s.prop}</p>`);
     if(id!==runId)return;
-    const li=document.createElement('li');li.className='hum run';li.innerHTML=`<h4>Aprobación humana requerida</h4><div class="appr"><p>${s.why} Aprobador: <b>${s.appr}</b>.</p><div class="row"><button class="btn ok sm" type="button" data-a="1">Aprobar como ${s.appr.toLowerCase()}</button><button class="btn no sm" type="button" data-a="0">Rechazar</button></div></div>`;ol.appendChild(li);$('#mHuman').textContent='pendiente';
+    const li=document.createElement('li');li.className='hum run';li.innerHTML=`<h4>Aprobación humana requerida</h4><div class="appr"><p>${s.why} Aprobador: <b>${s.appr}</b>.</p><div class="row"><button class="btn ok sm" type="button" data-a="1">Aprobar como ${s.appr.toLowerCase()}</button><button class="btn no sm" type="button" data-a="0">Rechazar</button></div></div>`;ol.appendChild(li);mob(li);$('#mHuman').textContent='pendiente';
     const ok=await new Promise(res=>li.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>res(b.dataset.a==='1'),{once:true})));
     if(id!==runId)return;li.classList.remove('run');li.classList.add('ok');li.querySelector('.row').remove();steps++;met();
     if(ok){$('#mHuman').textContent='aprobada';s.exec.forEach(c=>lite(c[0]));await step(ol,id,'Ejecutar y registrar',`<ul class="calls">${s.exec.map(c=>`<li><code>${c[0]}</code><span>${c[1]}</span></li>`).join('')}</ul>`);memAdd(s.lt,true);msg('a',s.done)}
@@ -999,7 +1075,7 @@ function gRender(){
   $('#gO').innerHTML=q.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}" aria-pressed="${ans[gi]===k}"><i></i>${o}</button>`).join('');
   $('#gBack').disabled=gi===0;$('#gFin').hidden=!allIn();
 }
-function showAsk(on){$('#gAsk').hidden=!on;$('#gDone').hidden=on}
+function showAsk(on){$('#gAsk').hidden=!on;$('#gDone').hidden=on;$('.gov').classList.toggle('fin',!on);if(!on)drawRadar()}
 $('#gO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[gi]=+b.dataset.k;$$('#gO .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRadar();gLevel();$('#gBar').style.width=(ans.filter(v=>v!=null).length/GQ.length*100)+'%';
   if(gDoneF){gReport();}
   const nx=ans.findIndex((v,k)=>v==null&&k>gi);
@@ -1073,6 +1149,7 @@ function doa(pre){
   const v=$('#dV');v.className='verdict '+(ok?'y':'n');
   $('#dVb').textContent=ok?(D.a===max?'Autorizado, en el límite':'Autoridad delegable'):'Capaz, pero no autorizado';
   $('#dVs').textContent=ok?`Con certificabilidad ${CER[D.c].toLowerCase()} y un proceso ${IRR[D.i].toLowerCase()}, la IA puede operar hasta el nivel ${max} (${AUT[max].toLowerCase()}).`:`Para este proceso el máximo es el nivel ${max} (${AUT[max].toLowerCase()}). Para subir: aumentar la certificabilidad (verificación, límites duros, pruebas) o reducir la irreversibilidad (gemelo digital, reversión).`;
+  const mv=$('#dMv');mv.className='mverd'+(ok?'':' n');mv.innerHTML=`<b>${ok?(D.a===max?'Autorizado, en el límite':'Autoridad delegable'):'Capaz, pero no autorizado'}</b>Máximo autorizado aquí: nivel ${max} · ${AUT[max].toLowerCase()}. Detalle abajo ↓`;
   const eff=ok?D.a:max,ai=[5,20,40,65,90][eff];$('#bH').style.width=(100-ai)+'%';$('#bM').style.width=ai+'%';
   $('#dSup').textContent=AUTd[eff]+(ok?'':' (nivel autorizado)');
   $('#dAcc').textContent=['La persona que decide.','La persona que acepta la recomendación.','La persona que aprueba, con nombre y cargo.','El supervisor del turno, por diseño.','El dueño del proceso, que respondió por la certificación.'][eff]+' La responsabilidad nunca se delega a la máquina.';
