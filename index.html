@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  executive, calm, premium; the consultancy deck of a scarce specialist
    IDEA   a briefing room: one living data field that turns into an agent, then three working labs
@@ -22,7 +22,7 @@
    COLOUR deep navy grounds, white paper sections, cyan signal, lime only for the human and the verdict
    TYPE   Inter Tight for display, Inter for text (kept from the current site)
    LAYOUT laptop: copy left, field right, stepper beneath; phone: title, field, controls */
-:root{color-scheme:light;--n950:#040d1e;--n900:#081831;--n850:#0b1f3d;--n800:#0f2647;--panel:#0a1c38;--edge:rgba(160,200,240,.13);--edge2:rgba(160,200,240,.22);--paper:#fff;--mist:#f3f6fa;--tint:#e9f1f9;--ink:#0d1b2e;--muted:#56667c;--line:#dde4ed;--blue:#1c5cab;--cyan:#4fb4e6;--sky:#9fd4f5;--lime:#a9cf4a;--soft:#b7c7db;--fh:"Inter Tight","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif}
+:root{color-scheme:light;--n950:#040d1e;--n900:#081831;--n850:#0b1f3d;--n800:#0f2647;--panel:#0a1c38;--edge:rgba(160,200,240,.13);--edge2:rgba(160,200,240,.22);--paper:#fff;--mist:#f3f6fa;--tint:#e9f1f9;--ink:#0d1b2e;--muted:#56667c;--line:#dde4ed;--blue:#1c5cab;--cyan:#4fb4e6;--sky:#9fd4f5;--lime:#a9cf4a;--soft:#b7c7db;--fh:"Inter Tight","Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fs:"Source Serif 4",Georgia,serif;--brand:#0b5fae}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -37,7 +37,8 @@ p{margin:0}
 .kick{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--fb);color:var(--blue);margin-bottom:18px}
 .kick::before{content:"";width:22px;height:1px;background:currentColor}
 .dark .kick{color:var(--cyan)}
-.h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08}
+.h2{font-family:var(--fs);font-weight:400;letter-spacing:-.01em;font-size:clamp(30px,3.4vw,44px);line-height:1.12;color:var(--brand)}
+.dark .h2{color:#fff}
 .lead{font-size:clamp(16px,1.4vw,18px);color:var(--muted);max-width:640px;margin-top:16px}
 .dark{background:var(--n950);color:#e8f0f9}
 .dark .lead{color:var(--soft)}
@@ -70,7 +71,7 @@ p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(calc(100svh - 64px),760px);padding-top:32px;padding-bottom:96px}
 .who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);margin-bottom:26px}
 .who i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(169,207,74,.15)}
-.hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.03;font-weight:500}
+.hero h1{font-size:clamp(30px,3.1vw,44px);line-height:1.1;font-weight:400;letter-spacing:-.01em;max-width:560px}
 .hero .sub{font-size:clamp(17px,1.5vw,19px);color:#c4d3e5;margin-top:22px;max-width:520px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hint{margin-top:22px;font-size:14px;color:#8ea4bf;max-width:440px}
@@ -310,7 +311,19 @@ p{margin:0}
 .persp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:52px;border-top:1px solid var(--line)}
 .persp article{padding:28px 26px 8px 0;border-right:1px solid var(--line);margin-right:26px}
 .persp article:last-child{border-right:0;margin-right:0}
-.persp svg{width:46px;height:46px;margin-bottom:22px}
+.pn{display:block;font:400 30px/1 var(--fs);color:var(--brand);margin-bottom:16px}
+.exh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.stack{margin:0;display:grid;gap:0}
+.stack figcaption{font-size:13px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ly{display:grid;padding:14px 18px;border-left:3px solid var(--brand);background:var(--mist)}
+.ly b{font:500 16px/1.3 var(--fh);color:var(--ink)}
+.ly span{font-size:13.5px;color:var(--muted);margin-top:2px}
+.l1{background:#e7eff8}.l2{background:#eef3f9}.l3{background:#f3f6fa}.l4{background:#f8fafc}
+.jn{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--brand);padding:7px 0 7px 18px}
+.jn i{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
+.jn i:last-child{flex:1;height:1px;border-radius:0;background:linear-gradient(90deg,var(--lime),transparent)}
+.callout.big{margin-top:0;max-width:none;padding:28px 30px}
+.callout.big p{font:400 19px/1.5 var(--fs);color:#fff;margin-top:12px}
 .persp h3{font-size:21px;line-height:1.22}
 .persp p{font-size:15px;color:var(--muted);margin-top:12px}
 
@@ -335,12 +348,17 @@ p{margin:0}
 .bg{display:grid;grid-template-columns:220px minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
 .bg .ph img{width:100%;height:auto;border-radius:4px;filter:saturate(.95)}
 .firma{width:100%;max-width:230px;height:auto;margin-top:18px;opacity:.9}
-.quote{font:300 19px/1.45 var(--fh);color:var(--n800);border-left:2px solid var(--lime);padding-left:16px}
+.quote{font:400 20px/1.45 var(--fs);color:var(--n800);border-left:2px solid var(--lime);padding-left:16px}
 .bio{font-size:15px;color:var(--muted);margin-top:16px}
 .xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .xp li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px}
 .xp b{font:500 16px/1.35 var(--fh)}
 .xp span{font-size:15px;color:var(--muted)}
+.callout{margin-top:28px;background:var(--brand);color:#fff;padding:22px 24px;border-radius:2px;max-width:560px}
+.callout b{display:block;font:600 15px/1.3 var(--fb)}
+.callout p{margin-top:8px;font-size:14.5px;line-height:1.55;color:#e3eefa}
+.callout a{display:inline-block;margin-top:12px;color:#fff;font-weight:500;font-size:14px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
+.callout a:hover{border-color:#fff}
 .h3s{font:500 14px/1 var(--fb);color:var(--blue);margin:0 0 14px}
 .sect{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sect span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--ink)}
@@ -368,7 +386,7 @@ details.certs ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
 @media (max-width:900px){.bizh{grid-template-columns:minmax(0,1fr);gap:0}.bcols{grid-template-columns:minmax(0,1fr)}.bcols article{border-right:0;margin-right:0;padding-bottom:20px;border-bottom:1px solid var(--edge)}}
 /* connect */
 .con .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.con h2{font-size:clamp(34px,4.2vw,54px);line-height:1.04}
+.con h2{font-family:var(--fs);font-weight:400;font-size:clamp(32px,3.8vw,48px);line-height:1.1}
 .chs{display:grid;gap:12px}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--edge);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02)}
 .ch small{display:block;font-size:13px;color:#8ea4bf}
@@ -421,6 +439,7 @@ footer a{color:#c9d6e6;text-decoration:none;margin-left:18px}
 .firma{margin-top:0}
 .persp{grid-template-columns:minmax(0,1fr)}
 .persp article{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+.exh{grid-template-columns:minmax(0,1fr)}
 .trio{grid-template-columns:minmax(0,1fr)}
 .mx{grid-template-columns:84px repeat(5,minmax(0,1fr));gap:4px}
 .mx .h em{display:none}
@@ -431,32 +450,43 @@ footer a{color:#c9d6e6;text-decoration:none;margin-left:18px}
 footer a{margin:0 18px 0 0}
 }
 @media (max-width:420px){
-.hero h1{font-size:34px}
+.hero h1{font-size:28px}
 .core{width:124px;height:124px;font-size:13px}
 }
 .sh,.ms,.mverd{display:none}
 @media (max-width:600px){
-body{font-size:15px}
+body{font-size:14.5px}
+.wrap{padding-left:18px;padding-right:18px}
+.band{padding-top:40px!important;padding-bottom:40px!important}
+.exh{margin-top:24px;gap:18px}
+.ly{padding:10px 14px}.ly b{font-size:14.5px}.ly span{font-size:12.5px}
+.jn{font-size:11.5px;padding:5px 0 5px 14px}
+.callout{padding:16px 18px;margin-top:20px}.callout p{font-size:13.5px}
+.callout.big{padding:18px 20px}.callout.big p{font-size:16px}
+.pn{font-size:24px;margin-bottom:8px}
+.persp article{padding:18px 0}
+.xp li{padding:10px 0}.xp b{font-size:15px}.xp span{font-size:13.5px}
+.edu li{padding:8px 0;font-size:14px}.edu li span{font-size:12.5px}
 .brand small{display:none}
 .brand b{font-size:15px;white-space:nowrap}
 .nav .wrap{gap:12px}
 .nav .btn{padding:0 14px;min-height:38px;font-size:13.5px}
 .band{padding-top:48px;padding-bottom:48px}
-.h2{font-size:26px;line-height:1.12}
-.lead{font-size:15px;margin-top:12px}
+.h2{font-size:24px;line-height:1.15}
+.lead{font-size:14px;margin-top:10px}
 .kick{margin-bottom:12px;font-size:13px}
 .hero .wrap{padding-top:16px;padding-bottom:28px}
 .hero .fig{height:min(78vw,320px)}
 .who{margin-bottom:12px;font-size:13px}
-.hero h1{font-size:30px}
-.hero .sub{font-size:15.5px;margin-top:12px}
+.hero h1{font-size:24px}
+.hero .sub{font-size:14.5px;margin-top:10px}
 .cta{margin-top:20px;gap:10px}
 .cta .btn{width:100%}
 .hint{display:none}
 .stepper{display:none}
 .step-n{margin-bottom:6px;font-size:13px}
-.tour h2{font-size:23px}
-.tour .txt{font-size:14.5px;line-height:1.55;margin-top:10px}
+.tour h2{font-size:21px}
+.tour .txt{font-size:14px;line-height:1.55;margin-top:10px}
 .ask{font-size:13.5px;padding:10px 12px;margin-top:12px}
 .hero[data-mode=tour] .wrap{padding-bottom:88px}
 .hero[data-mode=tour].inview .tnav{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(4,13,30,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--edge);display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
@@ -491,18 +521,18 @@ body{font-size:15px}
 .verdict{margin-top:14px;padding:12px 14px}
 .verdict b{font-size:18px}
 .persp{margin-top:28px}
-.persp h3{font-size:18px}
-.persp p,.paper p,.bcols p,.bio{font-size:14.5px}
+.persp h3{font-size:16.5px}
+.persp p,.paper p,.bcols p,.bio{font-size:13.5px}
 .papers{margin-top:28px}
-.paper h3{font-size:19px}
+.paper h3{font-size:17px}
 .key{font-size:15.5px}
-.bcols h3{font-size:18px}
+.bcols h3{font-size:16.5px}
 .biz .kpis{margin-top:28px}
 .kpis div{padding:16px}
 .kpis span{font-size:13px}
 .bg{margin-top:28px}
-.quote{font-size:17px}
-.con h2{font-size:28px}
+.quote{font-size:16px}
+.con h2{font-size:25px}
 .rep h3{font-size:22px}
 .rtop .big{font-size:44px}
 }
@@ -676,27 +706,24 @@ html{scroll-behavior:auto}
     <div class="kick">Mi perspectiva</div>
     <h2 class="h2">Cómo entiendo la transformación tecnológica</h2>
     <p class="lead">Cuatro ideas que guían mi trabajo con directorios, equipos de operación y estudiantes.</p>
+    <div class="exh">
+      <figure class="stack" aria-label="Figura: capas de una organización con IA y los puntos de unión donde se pierde el valor">
+        <figcaption>Figura 1 · Dónde se gana o se pierde el valor de la IA</figcaption>
+        <div class="ly l1"><b>Estrategia y gobierno</b><span>Directorio · ISO/IEC 42001 · autoridad de decisión</span></div>
+        <div class="jn"><i></i>Unión: de la decisión a su responsable<i></i></div>
+        <div class="ly l2"><b>Datos y modelos</b><span>Calidad · contexto · evaluación · agentes</span></div>
+        <div class="jn"><i></i>Unión: del modelo a la operación<i></i></div>
+        <div class="ly l3"><b>Operación y procesos</b><span>Planta · cliente · supervisión humana</span></div>
+        <div class="jn"><i></i>Unión: del proceso a la infraestructura<i></i></div>
+        <div class="ly l4"><b>Infraestructura crítica</b><span>Energía · enfriamiento · cómputo · continuidad</span></div>
+      </figure>
+      <aside class="callout big"><b>En síntesis</b><p>La IA no se escala desde el modelo, sino desde las uniones: entre estrategia y operación, entre datos e infraestructura, entre la decisión y quien responde por ella. Ahí está el riesgo y ahí está el valor.</p></aside>
+    </div>
     <div class="persp">
-      <article>
-        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="12" cy="23" r="8" fill="none" stroke="#1c5cab" stroke-width="1.5"/><circle cx="34" cy="23" r="8" fill="none" stroke="#1c5cab" stroke-width="1.5"/><path d="M20 23h6" stroke="#a9cf4a" stroke-width="3"/></svg>
-        <h3>La IA no falla en el modelo, falla en las uniones</h3>
-        <p>Entre la estrategia y la operación, entre el modelo y la planta, entre la decisión y su responsable. Ahí se pierde el valor, y ahí trabajo.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M6 38h34M10 38V26M18 38V18M26 38V22M34 38V10" stroke="#1c5cab" stroke-width="1.5" fill="none"/><path d="M6 30L40 14" stroke="#a9cf4a" stroke-width="2" stroke-dasharray="3 3"/></svg>
-        <h3>La autoridad sigue a la certificabilidad, no a la capacidad</h3>
-        <p>Que un agente pueda hacer algo no significa que deba hacerlo. Delegar decisiones es un acto de diseño y de gobierno, no de tecnología.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 46 46" aria-hidden="true"><rect x="8" y="8" width="12" height="30" fill="none" stroke="#1c5cab" stroke-width="1.5"/><rect x="26" y="8" width="12" height="30" fill="none" stroke="#1c5cab" stroke-width="1.5"/><path d="M11 14h6M11 19h6M11 24h6M29 14h6M29 19h6M29 24h6" stroke="#1c5cab" stroke-width="1.5"/><path d="M4 42h38" stroke="#a9cf4a" stroke-width="2.5"/></svg>
-        <h3>Sin infraestructura, no hay IA</h3>
-        <p>Energía, enfriamiento, cómputo y continuidad son decisiones estratégicas. La disponibilidad de un modelo es la disponibilidad de su infraestructura.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 6l14 6v10c0 9-6 15-14 18C15 37 9 31 9 22V12z" fill="none" stroke="#1c5cab" stroke-width="1.5"/><path d="M16 23l5 5 9-10" fill="none" stroke="#a9cf4a" stroke-width="2.5"/></svg>
-        <h3>Gobernar es habilitar</h3>
-        <p>Un buen gobierno de IA, alineado a ISO/IEC 42001, no frena: define qué se puede hacer, con qué reglas y quién responde. Eso es lo que permite escalar.</p>
-      </article>
+      <article><span class="pn">01</span><h3>La IA no falla en el modelo, falla en las uniones</h3><p>Entre la estrategia y la operación, entre el modelo y la planta, entre la decisión y su responsable. Ahí se pierde el valor, y ahí trabajo.</p></article>
+      <article><span class="pn">02</span><h3>La autoridad sigue a la certificabilidad, no a la capacidad</h3><p>Que un agente pueda hacer algo no significa que deba hacerlo. Delegar decisiones es un acto de diseño y de gobierno, no de tecnología.</p></article>
+      <article><span class="pn">03</span><h3>Sin infraestructura, no hay IA</h3><p>Energía, enfriamiento, cómputo y continuidad son decisiones estratégicas. La disponibilidad de un modelo es la disponibilidad de su infraestructura.</p></article>
+      <article><span class="pn">04</span><h3>Gobernar es habilitar</h3><p>Un buen gobierno de IA, alineado a ISO/IEC 42001, no frena: define qué se puede hacer, con qué reglas y quién responde. Eso es lo que permite escalar.</p></article>
     </div>
   </div>
 </section>
@@ -764,14 +791,15 @@ html{scroll-behavior:auto}
       </div>
       <div>
         <p class="quote">La tecnología, bien conectada con las personas y la estrategia, es un motor real de desarrollo.</p>
-        <p class="bio">Ejecutivo de desarrollo de negocios con más de 15 años en multinacionales de tecnología, energía e infraestructura digital. Abro mercados y líneas de negocio, diseño propuestas de valor y modelos go-to-market, y los convierto en ingresos. Mi base es técnica: ingeniero en electrónica formado en sistemas de control y data centers de misión crítica, con magíster en inteligencia artificial. Hoy enseño Deep Learning e IA aplicada en Duoc UC e investigo sobre IA en sistemas críticos.</p>
+        <p class="bio">Más de 15 años en multinacionales de tecnología, energía e infraestructura digital, abriendo mercados y líneas de negocio. Ingeniero en electrónica con base en sistemas de control y data centers de misión crítica, MBA y magíster en inteligencia artificial.</p>
         <ul class="xp" style="margin-top:24px">
-          <li><b>SOAINT<small>2026</small></b><span>Senior Client Account Manager, IA, datos y transformación digital. Área de 15 cuentas enterprise; agentes de IA en el sector público sobre IBM watsonx Orchestrate, con modelos de gobierno y adopción.</span></li>
-          <li><b>Vertiv<small>2021 – 2025</small></b><span>Channel Sales Executive, Data Center &amp; Edge, Cono Sur. +70% en 12 meses en IT y telecomunicaciones; +40% en el canal en tres países.</span></li>
-          <li><b>ENGIE Services Chile<small>2017 – 2021</small></b><span>Business Development Manager, Tecnología Industrial. Creó la línea de digitalización (IoT, analítica predictiva, SaaS) y cerró un programa de automatización de USD 5,5 M.</span></li>
-          <li><b>IMA Automatización<small>2013 – 2016</small></b><span>Integrador ABB de sistemas de control (DCS). +40% en grandes cuentas como Codelco, BHP, Collahuasi y Enel; proyectos sobre USD 2 M.</span></li>
-          <li><b>Schneider Electric<small>2010 – 2017</small></b><span>De ingeniero de soporte en automatización a account manager en infraestructura y eficiencia energética.</span></li>
+          <li><b>SOAINT</b><span>Senior Client Account Manager, IA, datos y transformación digital. Área de 15 cuentas enterprise; agentes de IA en el sector público sobre IBM watsonx Orchestrate, con modelos de gobierno y adopción.</span></li>
+          <li><b>Vertiv</b><span>Channel Sales Executive, Data Center &amp; Edge, Cono Sur. +70% en 12 meses en IT y telecomunicaciones; +40% en el canal en tres países.</span></li>
+          <li><b>ENGIE Services Chile</b><span>Business Development Manager, Tecnología Industrial. Creó la línea de digitalización (IoT, analítica predictiva, SaaS) y cerró un programa de automatización de USD 5,5 M.</span></li>
+          <li><b>IMA Automatización</b><span>Integrador ABB de sistemas de control (DCS). +40% en grandes cuentas como Codelco, BHP, Collahuasi y Enel; proyectos sobre USD 2 M.</span></li>
+          <li><b>Schneider Electric</b><span>De ingeniero de soporte en automatización a account manager en infraestructura y eficiencia energética.</span></li>
         </ul>
+        <aside class="callout"><b>Abierto a conversar</b><p>Sobre roles de liderazgo en desarrollo de negocios y estrategia tecnológica, y también sobre ideas, proyectos e investigación en IA e infraestructura crítica.</p><a href="#conversemos">Conversemos →</a></aside>
       </div>
       <div>
         <p class="h3s">Formación</p>
@@ -780,20 +808,17 @@ html{scroll-behavior:auto}
           <li>Magíster en Inteligencia Artificial<span>Universidad Adolfo Ibáñez</span></li>
           <li>Magíster en Gestión de TI y Telecomunicaciones<span>Universidad Andrés Bello, Summa Cum Laude</span></li>
           <li>Ingeniero en Electrónica<span>Universidad Tecnológica de Chile Inacap</span></li>
-          <li>AI: Business Strategies and Applications<span>UC Berkeley, Haas School of Business</span></li>
-          <li>Business Analytics<span>University of Cambridge, Judge Business School</span></li>
+          <li>Programas ejecutivos<span>UC Berkeley Haas (AI Strategy) · Cambridge Judge (Business Analytics)</span></li>
         </ul>
         <p class="h3s" style="margin-top:28px">Certificaciones en IA · 2026</p>
         <ul class="edu">
-          <li>AI Governance Professional (AIGPC)<span>CertiProf</span></li>
-          <li>Artificial Intelligence Professional (CAIPC)<span>CertiProf</span></li>
-          <li>AI Foundation Professional (AIFPC)<span>CertiProf</span></li>
-          <li>Claude Academy: AI Capabilities and Limitations · Claude Code 101<span>Anthropic</span></li>
+          <li>AI Governance · AI Professional · AI Foundation<span>CertiProf (AIGPC, CAIPC, AIFPC)</span></li>
+          <li>Claude Academy<span>Anthropic</span></li>
         </ul>
         <p class="h3s" style="margin-top:28px">Docencia</p>
-        <ul class="edu"><li>Deep Learning e Inteligencia Artificial aplicada<span>Duoc UC · 2026 – presente</span></li></ul>
+        <ul class="edu"><li>Deep Learning e IA aplicada<span>Duoc UC · 2026 – presente</span></li></ul>
         <details class="certs"><summary>Ver más formación y certificaciones</summary><ul>
-          <li>Diploma de Postgrado en Gestión de Empresas · Universidad de Chile, FCFM</li><li>Especialización en Blockchain · Universidad de Chile, FCFM</li><li>Diplomado en Marketing y Ventas · Universidad Adolfo Ibáñez</li><li>Google Cloud Digital Leader · Cloud Fundamentals: Core Infrastructure</li><li>Google Cloud Sales Credentials: Cloud, Workspace, SecOps y Gemini</li><li>AWS Cloud Foundations</li><li>ITIL® 4 Foundation · ISO/IEC 20000 Foundation</li><li>DevOps Foundation (DFPC) y DevOps Essentials (DEPC) · CertiProf</li><li>Data Center Professional Academy (DCPA) · Vertiv</li><li>The Zero-Carbon Transition Strategy · ENGIE</li><li>Scrum Master Professional (SMPC) · ExO Foundations</li>
+          <li>Claude Academy: AI Capabilities and Limitations · Claude Code 101 · Anthropic</li><li>Diploma de Postgrado en Gestión de Empresas · Universidad de Chile, FCFM</li><li>Especialización en Blockchain · Universidad de Chile, FCFM</li><li>Diplomado en Marketing y Ventas · Universidad Adolfo Ibáñez</li><li>Google Cloud Digital Leader · Cloud Fundamentals: Core Infrastructure</li><li>Google Cloud Sales Credentials: Cloud, Workspace, SecOps y Gemini</li><li>AWS Cloud Foundations</li><li>ITIL® 4 Foundation · ISO/IEC 20000 Foundation</li><li>DevOps Foundation (DFPC) y DevOps Essentials (DEPC) · CertiProf</li><li>Data Center Professional Academy (DCPA) · Vertiv</li><li>The Zero-Carbon Transition Strategy · ENGIE</li><li>Scrum Master Professional (SMPC) · ExO Foundations</li>
         </ul></details>
       </div>
     </div>
@@ -805,7 +830,7 @@ html{scroll-behavior:auto}
     <div>
       <div class="kick">Conversemos</div>
       <h2>Las mejores ideas empiezan con una buena conversación</h2>
-      <p class="lead">Si estás pensando en IA, infraestructura crítica o gobierno de la tecnología en tu organización, en un directorio o en una universidad, me interesa conversar.</p>
+      <p class="lead">Para intercambiar ideas sobre IA, infraestructura crítica o gobierno de la tecnología, colaborar en un proyecto o una investigación, o explorar un rol de liderazgo: me interesa conversar.</p>
     </div>
     <div class="chs">
       <div class="ch"><div><small>Correo</small><b>fcducaud@gmail.com</b></div><div class="acts"><a class="btn pri" href="mailto:fcducaud@gmail.com?subject=Conversemos">Escribir</a><button class="btn gho" type="button" data-copy="fcducaud@gmail.com">Copiar</button></div></div>
